@@ -1,0 +1,147 @@
+---
+title: Core Concepts of 1BZ Ecosystem
+description: Explanation of the foundational elements including token architecture, DAO governance, and gas accounting mechanisms.
+---
+
+## Overview
+
+Understand the core building blocks of the 1BZ ecosystem. You interact with governance through staking `1BZ` tokens, execute workflows using `DZIT` gas credits, settle transactions with `BZeUSD`, and participate via `E2P` liquidity tokens. These elements form a decentralized business operating system anchored on Polygon blockchain.
+
+<Callout kind="info">
+  Review the token model before deploying bots or staking. All operations require `DZIT` for gas metering and escrow for secure execution.
+</Callout>
+
+## Token Architecture
+
+The 1BZ ecosystem features four interconnected tokens. Stake `1BZ` for governance power, burn `DZIT` for computation, settle in `BZeUSD`, and earn `E2P` for liquidity provision.
+
+<Columns cols={2}>
+  <Card title="1BZ Governance Token" icon="users">
+    Fixed supply of `11M`. Stake to vote on proposals.
+  </Card>
+  <Card title="DZIT Gas Credit" icon="zap">
+    Algorithmic minting based on staked `1BZ`. Used for bot workflows.
+  </Card>
+  <Card title="BZeUSD Settlement" icon="dollar-sign">
+    `1B` fixed supply. Utility token for payments.
+  </Card>
+  <Card title="E2P Participation" icon="trending-up">
+    Liquidity token. Earned through structured pools.
+  </Card>
+</Columns>
+
+| Token | Supply | Purpose |
+|-------|--------|---------|
+| 1BZ   | `11M` fixed | Governance staking |
+| DZIT  | Algorithmic | Gas metering |
+| BZeUSD| `1B` fixed | Settlement |
+| E2P   | Structured | Liquidity |
+
+<Tabs>
+  <Tab title="1BZ" icon="shield">
+    Delegate your `1BZ` to gain voting power proportional to stake duration and amount.
+  </Tab>
+  <Tab title="DZIT" icon="zap">
+    Acquire `DZIT` credits via the [DZIT Portal](https://dzit.1bz.biz/). Consumption scales with workflow complexity.
+  </Tab>
+</Tabs>
+
+## DAO Governance
+
+Participate in DAO decisions by staking `1BZ`. Voting power equals your staked amount. Proposals cover emissions, treasury, and upgrades.
+
+<Steps>
+  <Step title="Stake 1BZ" icon="lock">
+    Connect your wallet to the DAO contract.
+    
+````javascript
+// Stake via Polygon
+const stakeTx = await contract.stake(amount, { value: ethers.utils.parseEther(stakeAmount) });
+await stakeTx.wait();
+````
+  </Step>
+  <Step title="Vote on Proposal" icon="check-circle">
+    Check active proposals and cast vote.
+    
+````solidity
+// Example proposal vote
+function vote(uint proposalId, bool support) external {
+  // Voter power from stake
+}
+````
+  </Step>
+  <Step title="Unstake" icon="unlock">
+    Withdraw after lock period.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Solidity">
+```javascript
+// Check stake balance
+const stakeBalance = await daoContract.stakeBalanceOf(userAddress);
+console.log(`Staked: ${stakeBalance.toString()}`);
+```
+
+```solidity
+// DAO contract snippet
+mapping(address => uint) public stakeBalanceOf;
+```
+</CodeGroup>
+
+## DZIT Gas Accounting
+
+`DZIT` fuels all bot executions. Allocation depends on total staked `1BZ`. Each workflow burns `DZIT` and emits a Polygon-anchored hash.
+
+```mermaid
+graph TD
+    A[Stake 1BZ] --> B[Algorithmic DZIT Mint]
+    B --> C[Bot Workflow]
+    C --> D[DZIT Burn]
+    D --> E[Escrow Release + Polygon Tx]
+```
+
+<Expandable title="Advanced Gas Mechanics" default-open="false">
+  Gas cost = base fee + complexity multiplier. Anchor transactions use escrow for security.
+</Expandable>
+
+## Smart Contracts and Escrow
+
+Interact with verified contracts on Polygon. Use escrow for all executions to ensure settlement.
+
+<Callout kind="tip" title="Contract Security">
+  Verify contracts on Polygonscan before interacting. Escrow prevents unauthorized releases.
+</Callout>
+
+```javascript
+// Key contracts
+const CONTRACTS = {
+  '1BZ': '0xb468ccF5e28600da712C452e66816D3Bad5abfFD',
+  'DZIT': '0x4B37872c868571d4ad1f822c43d4e1B123FB43d8',
+  'Escrow': '0x1Ec2eBf4F37E7363FDfe3551602425af0B3ceef9'
+};
+
+// Example escrow deposit
+const escrowContract = new ethers.Contract(CONTRACTS.Escrow, ABI, signer);
+await escrowContract.deposit({ value: ethers.utils.parseEther('1.0') });
+```
+
+| Contract | Address |
+|----------|---------|
+| 1BZ | `0xb468ccF5e28600da712C452e66816D3Bad5abfFD` |
+| DZIT | `0x4B37872c868571d4ad1f822c43d4e1B123FB43d8` |
+| BZeUSD | `0xC8a8215C04c8cB640a2A82E4A1B6Ca1811D7a650` |
+| Escrow | `0x1Ec2eBf4F37E7363FDfe3551602425af0B3ceef9` |
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Stake and Govern" icon="users" href="/quickstart">
+    Begin staking your `1BZ`.
+  </Card>
+  <Card title="Acquire DZIT" icon="zap" href="https://dzit.1bz.biz/" target="_blank">
+    Fund your gas credits.
+  </Card>
+  <Card title="Explore Tokenomics" icon="trending-up" href="https://1bz.biz/#tokenomics" target="_blank">
+    Review full model.
+  </Card>
+</Columns>

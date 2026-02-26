@@ -1,0 +1,209 @@
+---
+title: Wallet Authentication and Permissions
+description: How to authenticate using wallets, manage permissions, and secure interactions with the platform's smart contracts.
+---
+
+## Overview
+
+Authenticate with 1bz dzit dao llc using Ethereum-compatible wallets on the Polygon network. You connect your wallet to interact with smart contracts for governance staking, DZIT gas metering, and escrow-secured executions. Permissions scale with your staked `{1BZ}` balance, enabling voting and advanced actions.
+
+Permissions rely on on-chain staking proofs—no centralized logins. Always use hardware wallets for high-value stakes.
+
+<Callout kind="alert">
+Disconnect your wallet after sessions and revoke approvals via [PolygonScan](https://polygonscan.com).
+</Callout>
+
+## Connect Your Wallet
+
+Follow these steps to connect your wallet to the platform. Ensure you're on Polygon Mainnet (chain ID `137`).
+
+<Steps>
+  <Step title="Switch to Polygon" icon="network">
+    In your wallet, add Polygon network if missing:
+    
+    RPC URL: `https://polygon-rpc.com`
+    
+    Chain ID: `137`
+    
+    Symbol: `MATIC`
+  </Step>
+  <Step title="Connect Wallet" icon="wallet">
+    Visit [dzit.1bz.biz](https://dzit.1bz.biz/) and click "Connect Wallet".
+  </Step>
+  <Step title="Approve Connection" icon="check-circle">
+    Sign the connection message. No gas fees required for this step.
+  </Step>
+</Steps>
+
+## Wallet-Specific Instructions
+
+Use these platform-specific guides for optimal connection.
+
+<Tabs>
+  <Tab title="MetaMask" icon="zap">
+    Install MetaMask extension and create/import wallet.
+    
+    ```javascript
+    // Auto-detected on dzit.1bz.biz
+    if (window.ethereum) {
+      await window.ethereum.request({ method: 'eth_requestAccounts' });
+    }
+    ```
+    
+    <Callout kind="tip">
+    Enable "Advanced Gas Controls" for custom `{DZIT}` metering.
+    </Callout>
+  </Tab>
+  
+  <Tab title="WalletConnect" icon="smartphone">
+    Scan QR code from the DZIT Portal.
+    
+    ```javascript
+    import { WalletConnectProvider } from '@walletconnect/web3-provider';
+    
+    const provider = new WalletConnectProvider({
+      rpc: { 137: 'https://polygon-rpc.com' }
+    });
+    await provider.enable();
+    ```
+  </Tab>
+</Tabs>
+
+## Signing Transactions for Governance
+
+Sign typed data for DAO proposals. Use the DAO contract `{0xb625a70f874429dc94060673577cd98ba11941ac}`.
+
+<CodeGroup tabs="ethers.js,web3.js">
+  ```javascript
+  import { ethers } from 'ethers';
+  
+  const provider = new ethers.providers.Web3Provider(window.ethereum);
+  const signer = provider.getSigner();
+  
+  const domain = {
+    name: '1BZ DAO',
+    version: '1',
+    chainId: 137,
+    verifyingContract: '0xb625a70f874429dc94060673577cd98ba11941ac'
+  };
+  
+  const types = {
+    Vote: [
+      { name: 'proposalId', type: 'uint256' },
+      { name: 'support', type: 'bool' }
+    ]
+  };
+  
+  const message = { proposalId: 1, support: true };
+  
+  const signature = await signer._signTypedData(domain, types, message);
+  console.log(signature);
+  ```
+  
+  ```javascript
+  import Web3 from 'web3';
+  
+  const web3 = new Web3(window.ethereum);
+  const accounts = await web3.eth.requestAccounts();
+  
+  const domain = {
+    name: '1BZ DAO',
+    version: '1',
+    chainId: 137,
+    verifyingContract: '0xb625a70f874429dc94060673577cd98ba11941ac'
+  };
+  
+  const types = {
+    Vote: [
+      { name: 'proposalId', type: 'uint256' },
+      { name: 'support', type: 'bool' }
+    ]
+  };
+  
+  const message = { proposalId: 1, support: true };
+  
+  const signature = await web3.currentProvider.send('eth_signTypedData_v4', [
+    accounts[0],
+    JSON.stringify({ types, domain, primaryType: 'Vote', message })
+  ]);
+  console.log(signature);
+  ```
+</CodeGroup>
+
+## Permission Levels
+
+Your permissions depend on staked `{1BZ}` amount. Stake via the DAO contract.
+
+<Columns cols={2}>
+  <Card title="Basic User" icon="user">
+    Connect wallet, view proposals.
+    
+    Stake required: `0 {1BZ}`
+  </Card>
+  
+  <Card title="Staker" icon="shield">
+    Mint `{DZIT}` gas, execute workflows.
+    
+    Stake required: `{>100 1BZ}`
+  </Card>
+  
+  <Card title="Voter" icon="vote">
+    Vote on governance proposals.
+    
+    Stake required: `{>1,000 1BZ}`
+  </Card>
+  
+  <Card title="Governor" icon="crown">
+    Propose upgrades, treasury spends.
+    
+    Stake required: `{>10,000 1BZ}`
+  </Card>
+</Columns>
+
+<ParamField path="stakedAmount" param-type="uint256" required="true">
+Minimum `{1BZ}` staked for permission tier.
+</ParamField>
+
+## Security Best Practices
+
+Protect your wallet and stakes.
+
+<Expandable title="Hardware Wallet Integration" default-open="true">
+Use Ledger or Trezor for signing.
+    
+```javascript
+// Ledger example with ethers
+import { ethers } from 'ethers';
+import LedgerSigner from '@ethersproject/hardware-wallets';
+
+const signer = LedgerSigner.create();
+await signer.connect();
+```
+</Expandable>
+
+<Expandable title="Revoke Approvals">
+Check and revoke token approvals regularly.
+
+1. Visit [Revoke.cash (Polygon)](https://revoke.cash/polygon).
+2. Revoke `{1BZ}`, `{DZIT}`, `{BZeUSD}` allowances.
+</Expandable>
+
+<Callout kind="danger">
+Never share your seed phrase. Use `{YOUR_API_KEY}` placeholders in code, not real keys.
+</Callout>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Stake 1BZ" icon="trending-up" href="/quickstart">
+    Learn staking for permissions.
+  </Card>
+  
+  <Card title="DAO Proposals" icon="book-open" href="/introduction">
+    Participate in governance.
+  </Card>
+  
+  <Card title="DZIT Gas" icon="zap" href="/configuration">
+    Manage gas credits.
+  </Card>
+</Columns>

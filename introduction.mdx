@@ -1,0 +1,124 @@
+---
+title: Introduction to 1BZ DZIT DAO LLC
+description: Overview of the autonomous AI business infrastructure platform, including key features like governance staking, DZIT gas metering, and Polygon blockchain integration.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+1BZ DZIT DAO LLC provides an autonomous AI business infrastructure built on decentralized principles. You operate a business operating system powered by governance staking with the `1BZ` token, `DZIT` gas metering for workflows, escrow-secured execution, and anchoring on the Polygon blockchain. This setup enables governance, gas management, settlement, and liquidity in a fully decentralized manner.
+
+The platform supports DAO governance where staked `1BZ` determines voting power on emissions, liquidity policies, treasury, and upgrades. All bot workflows consume `DZIT` credits and produce blockchain-anchored proofs.
+
+## Key Tokens
+
+Discover the core tokens that power the ecosystem.
+
+<Columns cols={2}>
+  <Card title="1BZ" icon="users" href="https://1bz.biz/#tokenomics">
+    Governance token with a fixed supply of 11M. Stake to participate in DAO decisions.
+  </Card>
+  <Card title="DZIT" icon="zap" href="https://dzit.1bz.biz/">
+    Gas credit for workflows. Algorithmically allocated based on staked `1BZ`.
+  </Card>
+  <Card title="BZeUSD" icon="dollar-sign" href="https://1bz.biz/#tokenomics">
+    Utility settlement token with 1B fixed supply.
+  </Card>
+  <Card title="E2P" icon="trending-up" href="https://1bz.biz/#tokenomics">
+    Participation token for structured liquidity.
+  </Card>
+</Columns>
+
+## Core Benefits
+
+Leverage these advantages for your decentralized operations:
+
+- **Governance Control**: Proportional to staked `1BZ`, vote on critical parameters.
+- **Efficient Gas**: `DZIT` ensures fair metering for AI-driven workflows.
+- **Secure Settlement**: Escrow and Polygon anchoring provide trustless execution.
+- **Liquidity Provision**: `E2P` enables structured participation rewards.
+
+<Callout kind="success">
+  Stake your `1BZ` today to unlock governance power and `DZIT` allocations.
+</Callout>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Connect Wallet" icon="wallet">
+    Use a Polygon-compatible wallet like MetaMask. Switch to Polygon network.
+  </Step>
+  <Step title="Acquire 1BZ" icon="download">
+    Purchase or swap for `1BZ` on supported DEXes.
+  </Step>
+  <Step title="Stake for Governance" icon="lock">
+    Interact with the DAO contract to stake.
+
+````javascript
+// Example: Stake 1BZ using ethers.js
+import { ethers } from 'ethers';
+
+const provider = new ethers.JsonRpcProvider('https://polygon-rpc.com');
+const wallet = new ethers.Wallet('YOUR_PRIVATE_KEY', provider);
+const daoContract = new ethers.Contract(
+  '0xb625a70f874429dc94060673577cd98ba11941ac',
+  ['function stake(uint256 amount)'],
+  wallet
+);
+await daoContract.stake(ethers.parseEther('100'));
+````
+
+````python
+# Python example with web3.py
+from web3 import Web3
+
+w3 = Web3(Web3.HTTPProvider('https://polygon-rpc.com'))
+account = w3.eth.account.from_key('YOUR_PRIVATE_KEY')
+dao_abi = [{'name': 'stake', 'inputs': [{'type': 'uint256', 'name': 'amount'}]}]
+contract = w3.eth.contract(address='0xb625a70f874429dc94060673577cd98ba11941ac', abi=dao_abi)
+tx = contract.functions.stake(100000000000000000000).build_transaction({
+  'from': account.address,
+  'gas': 200000,
+  'nonce': w3.eth.get_transaction_count(account.address)
+})
+signed_tx = w3.eth.account.sign_transaction(tx, 'YOUR_PRIVATE_KEY')
+w3.eth.send_raw_transaction(signed_tx.rawTransaction)
+````
+  </Step>
+  <Step title="Access DZIT" icon="terminal">
+    Visit the DZIT portal to view allocations and run workflows.
+  </Step>
+</Steps>
+
+## Resources
+
+<Columns cols={3}>
+  <Card title="Token Model" icon="book-open" href="https://1bz.biz/#tokenomics" target="_blank">
+    Detailed tokenomics and supplies.
+  </Card>
+  <Card title="DZIT Portal" icon="zap" href="https://dzit.1bz.biz/" target="_blank">
+    Manage gas credits and workflows.
+  </Card>
+  <Card title="Smart Contracts" icon="code" href="#smart-contracts">
+    Verified addresses and ABIs.
+  </Card>
+</Columns>
+
+### Smart Contracts
+
+| Token/Contract | Address |
+| -------------- | ------- |
+| 1BZ | `0xb468ccF5e28600da712C452e66816D3Bad5abfFD` |
+| DZIT | `0x4B37872c868571d4ad1f822c43d4e1B123FB43d8` |
+| BZeUSD | `0xC8a8215C04c8cB640a2A82E4A1B6Ca1811D7a650` |
+| E2P | `0x63453aBC2791e36cAE5b43E49080311129B939D2` |
+| DAO | `0xb625a70f874429dc94060673577cd98ba11941ac` |
+
+<Callout kind="tip">
+  Explore the [DZIT Portal](https://dzit.1bz.biz/) next to allocate gas and deploy your first workflow.
+</Callout>

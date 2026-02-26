@@ -1,0 +1,164 @@
+---
+title: Getting Started with 1BZ Platform
+description: Step-by-step guide to set up your wallet, acquire initial tokens, and perform your first interaction with the platform.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A Polygon-compatible wallet like MetaMask or WalletConnect
+- Some MATIC for gas fees (bridge from Ethereum if needed)
+- Basic familiarity with decentralized exchanges (DEXes) like QuickSwap on Polygon
+</Callout>
+
+## Connect Your Wallet to Polygon
+
+Connect a Polygon-compatible wallet to interact with the 1BZ platform. Polygon mainnet uses Chain ID `137`.
+
+<Tabs>
+<Tab title="MetaMask" icon="apple">
+
+1. Open MetaMask and select "Add Network" or use the settings menu.
+
+2. Add the Polygon network with these details:
+
+```
+Network Name: Polygon Mainnet
+RPC URL: https://polygon-rpc.com
+Chain ID: 137
+Symbol: MATIC
+Block Explorer: https://polygonscan.com
+```
+
+3. Switch to Polygon Mainnet.
+
+</Tab>
+<Tab title="WalletConnect" icon="smartphone">
+
+1. Visit [dzit.1bz.biz](https://dzit.1bz.biz/) or the 1BZ dashboard.
+
+2. Click "Connect Wallet" and select WalletConnect.
+
+3. Scan the QR code with your mobile wallet app (e.g., Trust Wallet).
+
+</Tab>
+</Tabs>
+
+<Callout kind="tip">
+Fund your wallet with at least `0.1 MATIC` for initial transactions.
+</Callout>
+
+## Acquire 1BZ Tokens
+
+Purchase 1BZ on a Polygon DEX like QuickSwap.
+
+<Steps>
+<Step title="Bridge MATIC to Polygon" icon="arrow-right">
+If starting from Ethereum, use the [Polygon Bridge](https://wallet.polygon.technology/bridge) to transfer MATIC.
+</Step>
+
+<Step title="Swap on QuickSwap" icon="swap">
+1. Go to [QuickSwap](https://quickswap.exchange/#/swap).
+2. Connect your wallet.
+3. Swap MATIC for 1BZ using contract address: `0xb468ccF5e28600da712C452e66816D3Bad5abfFD`.
+</Step>
+</Steps>
+
+## Stake 1BZ for Governance Power
+
+Staking 1BZ grants governance voting power. Use the DAO contract: `0xb625a70f874429dc94060673577cd98ba11941ac`.
+
+<CodeGroup tabs="ethers.js,web3.js">
+````javascript
+// ethers.js example - Stake 100 1BZ
+import { ethers } from 'ethers';
+
+const provider = new ethers.JsonRpcProvider('https://polygon-rpc.com');
+const wallet = new ethers.Wallet('YOUR_PRIVATE_KEY', provider);
+
+const daoContract = new ethers.Contract(
+  '0xb625a70f874429dc94060673577cd98ba11941ac',
+  ['function stake(uint256 amount)'], // Replace with actual ABI
+  wallet
+);
+
+const tx = await daoContract.stake(ethers.parseEther('100'));
+await tx.wait();
+console.log('Staked!');
+````
+
+````javascript
+// web3.js example - Stake 100 1BZ
+const Web3 = require('web3');
+const web3 = new Web3('https://polygon-rpc.com');
+
+const account = web3.eth.accounts.privateKeyToAccount('YOUR_PRIVATE_KEY');
+web3.eth.accounts.wallet.add(account);
+
+const daoContract = new web3.eth.Contract(
+  [{ name: 'stake', inputs: [{ type: 'uint256', name: 'amount' }] }], // Replace with ABI
+  '0xb625a70f874429dc94060673577cd98ba11941ac'
+);
+
+const tx = await daoContract.methods.stake(web3.utils.toWei('100', 'ether')).send({ from: account.address });
+console.log('Staked!');
+````
+</CodeGroup>
+
+## Access the DZIT Portal
+
+1. Visit the [DZIT Portal](https://dzit.1bz.biz/).
+
+2. Connect your staked wallet to view gas credits allocated from your 1BZ stake.
+
+3. DZIT credits power bot workflows and generate anchored transaction hashes.
+
+<Callout kind="success">
+Your first DZIT allocation appears based on stake size. Use it for platform operations.
+</Callout>
+
+## Make Your First Governance Vote
+
+Participate in DAO proposals.
+
+<Steps>
+<Step title="Find Proposals" icon="search">
+Visit the governance interface linked from [1bz.biz](https://1bz.biz/#tokenomics).
+</Step>
+
+<Step title="Vote" icon="check-circle">
+1. Connect wallet.
+2. Select proposal.
+3. Vote proportional to staked 1BZ (e.g., "For" or "Against").
+</Step>
+</Steps>
+
+```mermaid
+graph LR
+    A[Connect Wallet] --> B[Acquire 1BZ]
+    B --> C[Stake 1BZ]
+    C --> D[Access DZIT]
+    D --> E[Governance Vote]
+```
+
+## Next Steps
+
+<Columns cols={2}>
+<Card title="Explore Token Model" icon="trending-up" href="https://1bz.biz/#tokenomics">
+Dive into 1BZ, DZIT, BZeUSD, and E2P details.
+</Card>
+<Card title="Smart Contracts" icon="code" href="/introduction">
+Review full contract registry and ABIs.
+</Card>
+<Card title="DAO Governance" icon="users" href="https://1bz.biz/">
+Advanced voting and treasury management.
+</Card>
+<Card title="Changelog" icon="git-branch" href="/changelog">
+Stay updated with platform releases.
+</Card>
+</Columns>
+
+<Callout kind="tip" title="Need Help?">
+Check the [Help Center](/introduction) or join community discussions.
+</Callout>
