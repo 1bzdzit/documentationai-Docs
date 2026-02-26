@@ -45,6 +45,15 @@
                 "icon": "lock"
               }
             ]
+          },
+          {
+            "group": "DZIT",
+            "pages": [
+              {
+                "title": "What is DZIT",
+                "path": "what-is-dzit"
+              }
+            ]
           }
         ]
       },
@@ -114,5 +123,23 @@
         ]
       }
     ]
+  },
+  "navbar": {
+    "actions": {
+      "links": [
+        {
+          "title": "DZIT",
+          "link": "https://dzit.1bz.biz"
+        },
+        {
+          "title": "e2P",
+          "link": "https://e2p.1bz.biz"
+        },
+        {
+          "title": "e2x.1bz.biz",
+          "link": "https://e2x.1bz.biz"
+        }
+      ]
+    }
   }
 }
